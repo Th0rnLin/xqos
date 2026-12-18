@@ -1,0 +1,13 @@
+boot.asm -> boot.bin (nasm -f bin)
+kernel_entry.asm -> kernel_entry.o (nasm -f elf)
+kernel.asm -> kernel.o (i386-elf-gcc -ffreestanding -c)
+##########
+kernel_entry.o + kernel.o -> kernel.bin (i386-elf-ld -Ttext 0x1000 --oformat binary)
+##########
+boot.bin + kernel.bin -> os-image.bin (cat)
+
+boot.asm ---------(nasm -f bin)--> boot.bin (512 bytes) --------------------------+
+                                                                                  +-(cat)-> os-image.bin
+kernel_entry.asm -(nasm -f elf)--> kernel_entry.o --+                             |
+                                                    +-(i386-elf-ld)-> kernel.bin -+
+kernel.c ---------(i386-elf-gcc)-> kernel.o --------+
