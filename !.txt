@@ -1,0 +1,4 @@
+BIOS尋找結尾為0xaa55的第一個磁區(512 bytes)，即boot.bin存放的位置，並載入到記憶體0x7c00中開始執行。
+趁16-bits的real mode，使用BIOS的硬碟中斷(int 0x13)，將kernel.bin載入到記憶體0x1000中。
+接著載入gdt，並設定cr0暫存器並進行far jump，讓cpu變成32-bit的protected mode。
+跳到0x1000執行kernel.bin最開頭的kernel_entry.asm，在由它呼叫c語言的main()函數。
